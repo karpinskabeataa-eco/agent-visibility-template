@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoWeb Pro | High-Performance & Low-Carbon Web Development</title>
+    <style>
+:root {
+    --bg-dark: #0a0a0a;
+    --bg-darker: #050505;
+    --text-main: #f0f0f0;
+    --text-muted: #a0a0a0;
+    --accent: #d4ff00; /* Neon yellow/green for eco vibe */
+    --accent-hover: #bde000;
+    --border: rgba(255, 255, 255, 0.1);
+    --card-bg: rgba(255, 255, 255, 0.03);
+
+    --font-sans: 'Inter', sans-serif;
+    --font-serif: 'Cormorant Garamond', serif;
+
+    --transition: 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body.dark-theme {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none; /* Custom cursor */
+}
+
+/* Custom Cursor */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s;
+}
+
+.cursor-follower {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+.cursor-follower.hover-active {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(212, 255, 0, 0.1);
+    backdrop-filter: blur(2px);
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+h1, h2 {
+    font-family: var(--font-sans);
+    letter-spacing: -0.02em;
+}
+
+.italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+}
+
+p {
+    color: var(--text-muted);
+    font-size: 1.125rem;
+    max-width: 600px;
+}
+
+/* Background Canvas */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* Layout Utilities */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.section-header {
+    margin-bottom: 4rem;
+}
+
+.section-header.center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section-header h2 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.sub-label {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    border-radius: 4px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: none; /* Let custom cursor handle it */
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: var(--bg-dark);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-text {
+    background-color: transparent;
+    color: var(--text-main);
+    padding: 1rem 0;
+    border-bottom: 1px solid transparent;
+}
+
+.btn-text:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+/* Navigation */
+.main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 5%;
+    z-index: 100;
+    mix-blend-mode: difference;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: var(--font-sans);
+    letter-spacing: -0.03em;
+}
+
+.logo .dot {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-links a:not(.btn) {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    position: relative;
+}
+
+.nav-links a:not(.btn)::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--accent);
+    transition: var(--transition);
+}
+
+.nav-links a:not(.btn):hover::after {
+    width: 100%;
+}
+
+/* Sections Setup */
+section {
+    padding: 8rem 0;
+    position: relative;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 5%;
+    align-items: center;
+    padding-top: 10vh;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    z-index: 2;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--card-bg);
+}
+
+.hero-title {
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    margin: 0;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    max-width: 90%;
+}
+
+.hero-ctas {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.hero-visual {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.abstract-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    z-index: 0;
+}
+
+.shape-1 {
+    width: 300px;
+    height: 300px;
+    background: var(--accent);
+    top: 20%;
+    right: 10%;
+    animation: float 10s ease-in-out infinite alternate;
+}
+
+.shape-2 {
+    width: 400px;
+    height: 400px;
+    background: #1a1a1a;
+    bottom: 10%;
+    left: 20%;
+    animation: float 15s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(30px, 50px) rotate(20deg); }
+}
+
+.metrics-card {
+    position: relative;
+    z-index: 1;
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 8px;
+    display: flex;
+    gap: 3rem;
+}
+
+.metric {
+    display: flex;
+    flex-direction: column;
+}
+
+.metric .label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.metric .value {
+    font-size: 2.5rem;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    color: var(--accent);
+}
+
+/* Value Prop / Manifest */
+.marquee-wrapper {
+    width: 100%;
+    overflow: hidden;
+    background: var(--accent);
+    color: var(--bg-dark);
+    padding: 1rem 0;
+    margin-bottom: 8rem;
+    transform: rotate(-1deg) scale(1.02);
+}
+
+.marquee {
+    white-space: nowrap;
+    animation: scroll-left 20s linear infinite;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+@keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.grid-container {
+    padding: 0 5%;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 3rem;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-sans);
+}
+
+/* Syllabus / Accordion */
+.accordion {
+    max-width: 800px;
+    margin: 0 auto;
+    border-top: 1px solid var(--border);
+}
+
+.accordion-item {
+    border-bottom: 1px solid var(--border);
+}
+
+.accordion-header {
+    padding: 2rem 0;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.accordion-header:hover {
+    color: var(--accent);
+}
+
+.accordion-header .num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--text-muted);
+    margin-right: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.accordion-header .icon {
+    margin-left: auto;
+    font-weight: 300;
+    transition: transform 0.3s ease;
+}
+
+.accordion-item.active .icon {
+    transform: rotate(45deg);
+    color: var(--accent);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 500px;
+    transition: max-height 0.4s ease-in-out;
+}
+
+.accordion-content p {
+    padding-bottom: 2rem;
+    padding-left: 3.5rem;
+}
+
+/* Plugins Section */
+.plugins {
+    background-color: var(--bg-darker);
+}
+
+.plugins-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    padding: 0 5%;
+    align-items: center;
+}
+
+.features-list {
+    list-style: none;
+    margin-top: 2rem;
+}
+
+.features-list li {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+}
+
+.features-list li span {
+    color: var(--text-main);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+.code-window {
+    background: #000;
+    border: 1px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.window-header {
+    background: #111;
+    padding: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 1px solid #333;
+}
+
+.window-header .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+
+.code-window pre {
+    padding: 2rem;
+    color: #a0a0a0;
+    font-family: monospace;
+    font-size: 0.9rem;
+    overflow-x: auto;
+}
+
+.code-window pre code {
+    color: #d4ff00;
+}
+
+/* Pricing Section */
+.pricing-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.price-card {
+    background: var(--bg-darker);
+    border: 1px solid var(--border);
+    padding: 3rem 2rem;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: var(--transition);
+}
+
+.price-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.price-card.popular {
+    border-color: var(--accent);
+    transform: scale(1.05);
+    background: rgba(212, 255, 0, 0.02);
+}
+
+.popular-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--bg-dark);
+    padding: 0.2rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.card-head {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-head h3 {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.card-head .price {
+    font-size: 3rem;
+    font-family: var(--font-serif);
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.card-head .desc {
+    font-size: 0.9rem;
+    margin: 0 auto;
+}
+
+.price-card .features {
+    list-style: none;
+    margin-bottom: 3rem;
+    flex-grow: 1;
+}
+
+.price-card .features li {
+    padding: 0.8rem 0;
+    color: var(--text-muted);
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.price-card .features li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+.price-card .btn {
+    width: 100%;
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 4rem 5% 2rem;
+    background: var(--bg-darker);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4rem;
+}
+
+.footer-brand p {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--accent);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.carbon-badge {
+    color: var(--accent);
+    font-family: monospace;
+}
+
+/* Scroll Animations */
+[data-scroll-fade] {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+[data-scroll-fade].is-visible {
+    opacity: 1;
+}
+
+[data-scroll-up] {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+[data-scroll-up].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 4rem;
+        padding-top: 15vh;
+    }
+
+    .hero-content {
+        align-items: center;
+    }
+
+    .hero-ctas {
+        flex-direction: column;
+    }
+
+    .plugins-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .price-card.popular {
+        transform: none;
+    }
+
+    .nav-links {
+        display: none; /* simple mobile hiding for this demo */
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+}
+
+</style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <nav class="main-nav">
+        <div class="logo">EcoWeb<span class="dot">.</span></div>
+        <div class="nav-links">
+            <a href="#manifest" class="magnetic-link">Manifest</a>
+            <a href="#kurs" class="magnetic-link">Program</a>
+            <a href="#wtyczki" class="magnetic-link">Ekosystem</a>
+            <a href="#cennik" class="btn btn-outline magnetic-link">Rozpocznij</a>
+        </div>
+    </nav>
+
+    <main data-scroll-container>
+        <section class="hero" id="hero">
+            <div class="hero-content" data-scroll>
+                <div class="badge">Przedsprzedaż trwa</div>
+                <h1 class="hero-title">Twórz <span class="italic">szybkie</span>,<br> ekologiczne strony.</h1>
+                <p class="hero-subtitle">Podnieś swoje stawki o 50%. Opanuj Low-Carbon Design, odchudź WordPressa i zyskaj narzędzia, które dają natychmiastową przewagę konkurencyjną na rynku.</p>
+                <div class="hero-ctas">
+                    <a href="#cennik" class="btn btn-primary magnetic-button">Dołącz do kursu</a>
+                    <a href="#wtyczki" class="btn btn-text magnetic-link">Pobierz darmową wtyczkę Lite →</a>
+                </div>
+            </div>
+            <div class="hero-visual" data-scroll>
+                <div class="abstract-shape shape-1"></div>
+                <div class="abstract-shape shape-2"></div>
+                <div class="metrics-card">
+                    <div class="metric">
+                        <span class="label">CO₂ / Odsłona</span>
+                        <span class="value">0.2g</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Ładowanie</span>
+                        <span class="value">0.4s</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-prop" id="manifest">
+            <div class="marquee-wrapper">
+                <div class="marquee">
+                    <span>ZERO BLOAT • HIGH PERFORMANCE • LOW CARBON • PREMIUM DESIGN • ZERO BLOAT • HIGH PERFORMANCE • LOW CARBON • PREMIUM DESIGN • </span>
+                </div>
+            </div>
+            <div class="grid-container">
+                <div class="section-header" data-scroll data-scroll-fade>
+                    <h2>Przestań walczyć <br><span class="italic">ceną</span>.</h2>
+                </div>
+                <div class="cards">
+                    <div class="card" data-scroll data-scroll-up>
+                        <h3>Przewaga</h3>
+                        <p>Klienci mają dość wolnych, przeładowanych stron na szablonach. Dostarczaj projekty, które ładują się w mgnieniu oka i zdobywają najwyższe oceny Core Web Vitals.</p>
+                    </div>
+                    <div class="card" data-scroll data-scroll-up data-delay="0.1">
+                        <h3>Narzędzia</h3>
+                        <p>Zamiast tracić godziny na optymalizację, otrzymasz nasze autorskie wtyczki. Zainstaluj, wyczyść zbędny kod i ciesz się wynikiem bez psucia layoutu.</p>
+                    </div>
+                    <div class="card" data-scroll data-scroll-up data-delay="0.2">
+                        <h3>Zysk</h3>
+                        <p>Zielona strona to szybszy zwrot z inwestycji dla Twojego klienta. Pokażemy Ci jak wycenić projekt o 1000-3000 zł drożej, używając twardych argumentów z naszego Sales Kitu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="syllabus" id="kurs">
+            <div class="container">
+                <div class="section-header center" data-scroll data-scroll-fade>
+                    <span class="sub-label">Syllabus</span>
+                    <h2>Sustainable Web <br><span class="italic">Masterclass</span></h2>
+                </div>
+
+                <div class="accordion" data-scroll data-scroll-up>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="num">01.</span> Strategia i ROI
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Jak sprzedawać eko-strony. Związek CO₂ z konwersją, kalkulacja zwrotu z inwestycji dla klienta i skuteczna argumentacja bez greenwashingu.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="num">02.</span> Low-Carbon Design
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Asset Light Design. Nowoczesna grafika: formaty AVIF, technika ditheringu. Typografia systemowa vs variable fonts, Dark Mode i mikro-animacje CSS.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="num">03.</span> WP & Page-Builder Hygiene
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Tuning Elementora/Divi. Diagnostyka DOM, wyłączanie zbędnych skryptów, Conditional Loading oraz optymalizacja środowiska serwerowego.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="num">04.</span> Ekosystem i Narzędzia
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Wdrażanie autorskich wtyczek EcoWeb. Automatyzacja limitu węglowego i wdrożenie interaktywnego badge'a CO₂ na stronie klienta.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="plugins" id="wtyczki">
+            <div class="plugins-grid">
+                <div class="plugins-content" data-scroll data-scroll-fade>
+                    <h2>Nie tylko wiedza.<br><span class="italic">Technologia.</span></h2>
+                    <p>Otrzymujesz dostęp do ekosystemu narzędzi, które automatyzują Twoją pracę. Zero zewnętrznych zależności JS, czysty natywny kod.</p>
+                    <ul class="features-list">
+                        <li><span>Bloatware Cleaner</span> - Usuwa śmieci z bazy i nagłówków WordPressa.</li>
+                        <li><span>AVIF/Dither Engine</span> - Automatyczna kompresja obrazów z redukcją wagi o 80-90%.</li>
+                        <li><span>Carbon Budget Monitor</span> - Wtyczka PRO do monitorowania limitu dla danej strony.</li>
+                    </ul>
+                </div>
+                <div class="plugins-visual" data-scroll data-scroll-up>
+                    <div class="code-window">
+                        <div class="window-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <pre><code>
+// EcoWeb PRO - Asset Loader
+if ( ! is_singular( 'portfolio' ) ) {
+    wp_dequeue_style( 'heavy-slider' );
+    wp_dequeue_script( 'unnecessary-js' );
+}
+// Saved: 450KB per load
+// CO₂ reduction: 0.15g
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing" id="cennik">
+            <div class="container">
+                <div class="section-header center" data-scroll data-scroll-fade>
+                    <h2>Wybierz swój <span class="italic">pakiet</span></h2>
+                </div>
+                <div class="pricing-cards">
+                    <div class="price-card" data-scroll data-scroll-up>
+                        <div class="card-head">
+                            <h3>LITE</h3>
+                            <div class="price">0 PLN</div>
+                            <p class="desc">Podstawowa higiena kodu WP + Checklist</p>
+                        </div>
+                        <ul class="features">
+                            <li>Darmowa wtyczka w repozytorium</li>
+                            <li>Licznik oszczędności KB</li>
+                            <li>Checklista 10 kroków (PDF)</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline magnetic-button">Pobierz za darmo</a>
+                    </div>
+
+                    <div class="price-card popular" data-scroll data-scroll-up data-delay="0.1">
+                        <div class="popular-badge">Najpopularniejszy</div>
+                        <div class="card-head">
+                            <h3>CORE</h3>
+                            <div class="price">690 PLN</div>
+                            <p class="desc">Pakiet Kurs + Wtyczki (Early Bird: 490 PLN)</p>
+                        </div>
+                        <ul class="features">
+                            <li>Pełen kurs wideo (5 modułów)</li>
+                            <li>Licencja na wtyczki (do 10 stron)</li>
+                            <li>Szablony dokumentów B2B</li>
+                            <li>Imienny certyfikat</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary magnetic-button">Kup Pakiet Core</a>
+                    </div>
+
+                    <div class="price-card" data-scroll data-scroll-up data-delay="0.2">
+                        <div class="card-head">
+                            <h3>AGENCY PRO</h3>
+                            <div class="price">1490 PLN</div>
+                            <p class="desc">Dla zaawansowanych freelancerów i agencji</p>
+                        </div>
+                        <ul class="features">
+                            <li>Nielimitowana licencja na wtyczki</li>
+                            <li>Dostęp do zamkniętego Discorda</li>
+                            <li>Indywidualny audyt jednej strony</li>
+                            <li>B2B Sales Kit Premium</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline magnetic-button">Wybierz PRO</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">EcoWeb<span class="dot">.</span></div>
+                <p>Tworzymy szybki, zrównoważony internet.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Regulamin</a>
+                <a href="#">Polityka Prywatności</a>
+                <a href="#">Kontakt</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 EcoWeb. Wszelkie prawa zastrzeżone.</p>
+            <p class="carbon-badge">Oszacowany ślad węglowy: 0.05g CO₂ / odsłonę</p>
+        </div>
+    </footer>
+
+    <script>
+// Custom Cursor Logic
+const cursor = document.querySelector('.custom-cursor');
+const follower = document.querySelector('.cursor-follower');
+const magneticLinks = document.querySelectorAll('.magnetic-link, .magnetic-button, .accordion-header');
+
+document.addEventListener('mousemove', (e) => {
+    cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+
+    // Slight delay for follower
+    setTimeout(() => {
+        follower.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+    }, 50);
+});
+
+magneticLinks.forEach(link => {
+    link.addEventListener('mouseenter', () => {
+        follower.classList.add('hover-active');
+        cursor.style.display = 'none';
+    });
+
+    link.addEventListener('mouseleave', () => {
+        follower.classList.remove('hover-active');
+        cursor.style.display = 'block';
+
+        // Reset transform if magnetic
+        if(link.classList.contains('magnetic-button')) {
+            link.style.transform = 'translate(0px, 0px)';
+        }
+    });
+
+    // Magnetic effect
+    if(link.classList.contains('magnetic-button')) {
+        link.addEventListener('mousemove', (e) => {
+            const rect = link.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+
+            link.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+        });
+    }
+});
+
+// Hide cursor when leaving window
+document.addEventListener('mouseleave', () => {
+    cursor.style.opacity = 0;
+    follower.style.opacity = 0;
+});
+document.addEventListener('mouseenter', () => {
+    cursor.style.opacity = 1;
+    follower.style.opacity = 1;
+});
+
+// Canvas Background Particle/Grid Effect
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+class Particle {
+    constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.5 + 0.5;
+        this.speedY = Math.random() * 0.5 - 0.25;
+        this.speedX = Math.random() * 0.5 - 0.25;
+        this.opacity = Math.random() * 0.5;
+    }
+    update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+
+        if (this.y > canvas.height) this.y = 0;
+        if (this.y < 0) this.y = canvas.height;
+        if (this.x > canvas.width) this.x = 0;
+        if (this.x < 0) this.x = canvas.width;
+    }
+    draw() {
+        ctx.fillStyle = `rgba(212, 255, 0, ${this.opacity})`; // Accent color
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function initParticles() {
+    particles = [];
+    let numberOfParticles = (canvas.width * canvas.height) / 15000;
+    for (let i = 0; i < numberOfParticles; i++) {
+        particles.push(new Particle());
+    }
+}
+
+function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw subtle grid
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
+    ctx.lineWidth = 1;
+    const gridSize = 100;
+
+    for(let x = 0; x < canvas.width; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+    }
+    for(let y = 0; y < canvas.height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+    }
+
+    for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+    }
+    requestAnimationFrame(animateParticles);
+}
+
+initParticles();
+animateParticles();
+
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    initParticles();
+});
+
+// Scroll Animations (Intersection Observer)
+const scrollElements = document.querySelectorAll('[data-scroll-fade], [data-scroll-up]');
+
+const elementInView = (el, percentageScroll = 100) => {
+    const elementTop = el.getBoundingClientRect().top;
+    return (
+        elementTop <=
+        ((window.innerHeight || document.documentElement.clientHeight) * (percentageScroll/100))
+    );
+};
+
+const displayScrollElement = (element) => {
+    // Check if element has a stagger delay
+    const delay = element.getAttribute('data-delay');
+    if(delay) {
+        element.style.transitionDelay = `${delay}s`;
+    }
+    element.classList.add('is-visible');
+};
+
+const handleScrollAnimation = () => {
+    scrollElements.forEach((el) => {
+        if (elementInView(el, 85)) {
+            displayScrollElement(el);
+        }
+    });
+};
+
+window.addEventListener('scroll', () => {
+    handleScrollAnimation();
+});
+
+// Initial check on load
+handleScrollAnimation();
+
+// Accordion Logic
+const accordionItems = document.querySelectorAll('.accordion-item');
+
+accordionItems.forEach(item => {
+    const header = item.querySelector('.accordion-header');
+
+    header.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+
+        // Close all
+        accordionItems.forEach(acc => {
+            acc.classList.remove('active');
+        });
+
+        // Open clicked if it wasn't active
+        if(!isActive) {
+            item.classList.add('active');
+        }
+    });
+});
+
+// Set first accordion active by default
+if(accordionItems.length > 0) {
+    accordionItems[0].classList.add('active');
+}
+
+</script>
+</body>
+</html>
