@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoWeb Pro | High-Performance & Low-Carbon Web Development</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="custom-cursor"></div>
+    <div class="cursor-follower"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <nav class="main-nav">
+        <div class="logo">EcoWeb<span class="dot">.</span></div>
+        <div class="nav-links">
+            <a href="#manifest" class="magnetic-link">Manifest</a>
+            <a href="#kurs" class="magnetic-link">Program</a>
+            <a href="#wtyczki" class="magnetic-link">Ekosystem</a>
+            <a href="#cennik" class="btn btn-outline magnetic-link">Rozpocznij</a>
+        </div>
+    </nav>
+
+    <main data-scroll-container>
+        <section class="hero" id="hero">
+            <div class="hero-content" data-scroll>
+                <div class="badge">Przedsprzedaż trwa</div>
+                <h1 class="hero-title">Twórz <span class="italic">szybkie</span>,<br> ekologiczne strony.</h1>
+                <p class="hero-subtitle">Podnieś swoje stawki o 50%. Opanuj Low-Carbon Design, odchudź WordPressa i zyskaj narzędzia, które dają natychmiastową przewagę konkurencyjną na rynku.</p>
+                <div class="hero-ctas">
+                    <a href="#cennik" class="btn btn-primary magnetic-button">Dołącz do kursu</a>
+                    <a href="#wtyczki" class="btn btn-text magnetic-link">Pobierz darmową wtyczkę Lite →</a>
+                </div>
+            </div>
+            <div class="hero-visual" data-scroll>
+                <div class="abstract-shape shape-1"></div>
+                <div class="abstract-shape shape-2"></div>
+                <div class="metrics-card">
+                    <div class="metric">
+                        <span class="label">CO₂ / Odsłona</span>
+                        <span class="value">0.2g</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Ładowanie</span>
+                        <span class="value">0.4s</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-prop" id="manifest">
+            <div class="marquee-wrapper">
+                <div class="marquee">
+                    <span>ZERO BLOAT • HIGH PERFORMANCE • LOW CARBON • PREMIUM DESIGN • ZERO BLOAT • HIGH PERFORMANCE • LOW CARBON • PREMIUM DESIGN • </span>
+                </div>
+            </div>
+            <div class="grid-container">
+                <div class="section-header" data-scroll data-scroll-fade>
+                    <h2>Przestań walczyć <br><span class="italic">ceną</span>.</h2>
+                </div>
+                <div class="cards">
+                    <div class="card" data-scroll data-scroll-up>
+                        <h3>Przewaga</h3>
+                        <p>Klienci mają dość wolnych, przeładowanych stron na szablonach. Dostarczaj projekty, które ładują się w mgnieniu oka i zdobywają najwyższe oceny Core Web Vitals.</p>
+                    </div>
+                    <div class="card" data-scroll data-scroll-up data-delay="0.1">
+                        <h3>Narzędzia</h3>
+                        <p>Zamiast tracić godziny na optymalizację, otrzymasz nasze autorskie wtyczki. Zainstaluj, wyczyść zbędny kod i ciesz się wynikiem bez psucia layoutu.</p>
+                    </div>
+                    <div class="card" data-scroll data-scroll-up data-delay="0.2">
+                        <h3>Zysk</h3>
+                        <p>Zielona strona to szybszy zwrot z inwestycji dla Twojego klienta. Pokażemy Ci jak wycenić projekt o 1000-3000 zł drożej, używając twardych argumentów z naszego Sales Kitu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="syllabus" id="kurs">
+            <div class="container">
+                <div class="section-header center" data-scroll data-scroll-fade>
+                    <span class="sub-label">Syllabus</span>
+                    <h2>Sustainable Web <br><span class="italic">Masterclass</span></h2>
+                </div>
+
+                <div class="accordion" data-scroll data-scroll-up>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="num">01.</span> Strategia i ROI
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Jak sprzedawać eko-strony. Związek CO₂ z konwersją, kalkulacja zwrotu z inwestycji dla klienta i skuteczna argumentacja bez greenwashingu.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="num">02.</span> Low-Carbon Design
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Asset Light Design. Nowoczesna grafika: formaty AVIF, technika ditheringu. Typografia systemowa vs variable fonts, Dark Mode i mikro-animacje CSS.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="num">03.</span> WP & Page-Builder Hygiene
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Tuning Elementora/Divi. Diagnostyka DOM, wyłączanie zbędnych skryptów, Conditional Loading oraz optymalizacja środowiska serwerowego.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span class="num">04.</span> Ekosystem i Narzędzia
+                            <span class="icon">+</span>
+                        </div>
+                        <div class="accordion-content">
+                            <p>Wdrażanie autorskich wtyczek EcoWeb. Automatyzacja limitu węglowego i wdrożenie interaktywnego badge'a CO₂ na stronie klienta.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="plugins" id="wtyczki">
+            <div class="plugins-grid">
+                <div class="plugins-content" data-scroll data-scroll-fade>
+                    <h2>Nie tylko wiedza.<br><span class="italic">Technologia.</span></h2>
+                    <p>Otrzymujesz dostęp do ekosystemu narzędzi, które automatyzują Twoją pracę. Zero zewnętrznych zależności JS, czysty natywny kod.</p>
+                    <ul class="features-list">
+                        <li><span>Bloatware Cleaner</span> - Usuwa śmieci z bazy i nagłówków WordPressa.</li>
+                        <li><span>AVIF/Dither Engine</span> - Automatyczna kompresja obrazów z redukcją wagi o 80-90%.</li>
+                        <li><span>Carbon Budget Monitor</span> - Wtyczka PRO do monitorowania limitu dla danej strony.</li>
+                    </ul>
+                </div>
+                <div class="plugins-visual" data-scroll data-scroll-up>
+                    <div class="code-window">
+                        <div class="window-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <pre><code>
+// EcoWeb PRO - Asset Loader
+if ( ! is_singular( 'portfolio' ) ) {
+    wp_dequeue_style( 'heavy-slider' );
+    wp_dequeue_script( 'unnecessary-js' );
+}
+// Saved: 450KB per load
+// CO₂ reduction: 0.15g
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing" id="cennik">
+            <div class="container">
+                <div class="section-header center" data-scroll data-scroll-fade>
+                    <h2>Wybierz swój <span class="italic">pakiet</span></h2>
+                </div>
+                <div class="pricing-cards">
+                    <div class="price-card" data-scroll data-scroll-up>
+                        <div class="card-head">
+                            <h3>LITE</h3>
+                            <div class="price">0 PLN</div>
+                            <p class="desc">Podstawowa higiena kodu WP + Checklist</p>
+                        </div>
+                        <ul class="features">
+                            <li>Darmowa wtyczka w repozytorium</li>
+                            <li>Licznik oszczędności KB</li>
+                            <li>Checklista 10 kroków (PDF)</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline magnetic-button">Pobierz za darmo</a>
+                    </div>
+
+                    <div class="price-card popular" data-scroll data-scroll-up data-delay="0.1">
+                        <div class="popular-badge">Najpopularniejszy</div>
+                        <div class="card-head">
+                            <h3>CORE</h3>
+                            <div class="price">690 PLN</div>
+                            <p class="desc">Pakiet Kurs + Wtyczki (Early Bird: 490 PLN)</p>
+                        </div>
+                        <ul class="features">
+                            <li>Pełen kurs wideo (5 modułów)</li>
+                            <li>Licencja na wtyczki (do 10 stron)</li>
+                            <li>Szablony dokumentów B2B</li>
+                            <li>Imienny certyfikat</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary magnetic-button">Kup Pakiet Core</a>
+                    </div>
+
+                    <div class="price-card" data-scroll data-scroll-up data-delay="0.2">
+                        <div class="card-head">
+                            <h3>AGENCY PRO</h3>
+                            <div class="price">1490 PLN</div>
+                            <p class="desc">Dla zaawansowanych freelancerów i agencji</p>
+                        </div>
+                        <ul class="features">
+                            <li>Nielimitowana licencja na wtyczki</li>
+                            <li>Dostęp do zamkniętego Discorda</li>
+                            <li>Indywidualny audyt jednej strony</li>
+                            <li>B2B Sales Kit Premium</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline magnetic-button">Wybierz PRO</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">EcoWeb<span class="dot">.</span></div>
+                <p>Tworzymy szybki, zrównoważony internet.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Regulamin</a>
+                <a href="#">Polityka Prywatności</a>
+                <a href="#">Kontakt</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 EcoWeb. Wszelkie prawa zastrzeżone.</p>
+            <p class="carbon-badge">Oszacowany ślad węglowy: 0.05g CO₂ / odsłonę</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
