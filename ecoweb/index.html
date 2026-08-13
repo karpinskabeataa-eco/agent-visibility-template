@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoWeb Pro - Platforma Kursów Zrównoważonego Web Designu</title>
+    <style>
+        :root {
+            --primary: #0d9488;
+            --primary-light: #14b8a6;
+            --primary-dark: #0f766e;
+            --secondary: #16a34a;
+            --bg-color: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-main);
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 1rem; }
+        h2 { font-size: 2.25rem; margin-bottom: 2rem; text-align: center; }
+        h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        p { margin-bottom: 1rem; color: var(--text-muted); }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Header / Nav */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 8rem 0;
+            background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(13,148,136,0.05) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+            animation: pulse 15s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Features / Why Us */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background-color: #f0fdfa;
+            color: var(--primary);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Modules / Accordion */
+        .modules-section {
+            background-color: white;
+        }
+
+        .accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border: none;
+            text-align: left;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background-color: #f8fafc;
+        }
+
+        .accordion-header::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-header::after {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .accordion-item.active .accordion-content {
+            padding: 1.5rem;
+            max-height: 500px; /* Arbitrary large value */
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 1.5rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 1rem;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            background: none;
+            border: none;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background-color: white;
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C7.03 2 3 6.03 3 11c0 5.5 5 11 9 11s9-5.5 9-11c0-4.97-4.03-9-9-9z"/><path d="M12 2v20"/><path d="M12 12c-3.31 0-6-2.69-6-6"/><path d="M12 12c3.31 0 6-2.69 6-6"/></svg>
+                EcoWeb Pro
+            </a>
+            <nav class="nav-links">
+                <a href="#dla-kogo">Dla kogo</a>
+                <a href="#moduly">Program</a>
+                <a href="#cennik">Cennik</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content fade-in-up">
+            <h1>Twórz Szybkie, Ekologiczne Strony i <span>Podnieś Stawki o 50%</span></h1>
+            <p>Naucz się odchudzać dowolny framework, opanuj zasady Low-Carbon Design i otrzymaj autorskie wtyczki, dzięki którym przestaniesz konkurować najniższą ceną.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="openModal()">Pobierz Darmowy Lead Magnet</button>
+                <a href="#cennik" class="btn btn-outline">Sprawdź Kurs</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="dla-kogo" class="container fade-in-up">
+        <h2>Dlaczego potrzebujesz Sustainable Web Design?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Szybkość to Konwersja</h3>
+                <p>Ciężkie strony Elementora odstraszają klientów. Opanuj metody usuwania zbędnych zasobów (bloatware) bez kodowania od zera i skróć czas ładowania o 70%.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Wyróżnij się z Tłumu</h3>
+                <p>Klienci wybierają najtańszych twórców z OLX? Zmień to. Sprzedawaj strony jako szybkie, proekologiczne rozwiązania premium i podnieś swoje stawki.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3>Gotowe Narzędzia (Wtyczki)</h3>
+                <p>Otrzymujesz dostęp do autorskich wtyczek usuwających śmieciowy kod z WordPressa, bez pikania i psucia layoutu.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="moduly" class="modules-section fade-in-up">
+        <div class="container">
+            <h2>Program Kursu Sustainable Web Masterclass</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">Moduł 1: Strategia i ROI (Jak sprzedawać Eko-Strony)</button>
+                    <div class="accordion-content">
+                        <p>Związek CO₂ z konwersją, SEO i Core Web Vitals. Nauczysz się, jak rozmawiać z klientem biznesowym o ekologii bez greenwashingu i jak udowodnić mu szybszy zwrot z inwestycji (ROI).</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Moduł 2: Low-Carbon Design</button>
+                    <div class="accordion-content">
+                        <p>Asset Light Design: typografia systemowa, magia formatu AVIF, technika Ditheringu i wektory SVG zamiast ciężkich grafik. Projektowanie bez przeładowania mediami.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Moduł 3: Tuning Page Builderów</button>
+                    <div class="accordion-content">
+                        <p>Analiza i czyszczenie kodu wygenerowanego przez WordPress, Elementor czy Divi. Conditional Loading i optymalizacja środowiska serwerowego.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Moduł 4: Wdrożenie Autorskich Wtyczek</button>
+                    <div class="accordion-content">
+                        <p>Instalacja wtyczek czyszczących bazy i nagłówki. Automatyzacja limitu węglowego (Carbon Budget) oraz interaktywny badge CO₂ na stronie klienta.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Moduł 5: Certyfikacja i Sales Kit</button>
+                    <div class="accordion-content">
+                        <p>Gotowy pakiet handlowy: slajdy, szablony ofert, wzory umów. Akredytacja i imienny certyfikat Sustainable Web Designer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cennik" class="container fade-in-up">
+        <h2>Wybierz pakiet dla siebie</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Wersja LITE</h3>
+                <div class="price">0 PLN</div>
+                <p>Idealne na start</p>
+                <ul class="pricing-features">
+                    <li>Darmowa wtyczka w repo WP</li>
+                    <li>Podstawowa higiena kodu</li>
+                    <li>Checklist PDF "Zero-Bloat"</li>
+                </ul>
+                <button class="btn btn-outline" style="width: 100%;" onclick="openModal()">Pobierz za darmo</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="badge">Najpopularniejszy</div>
+                <h3>KURS + WTYCZKI</h3>
+                <div class="price">490 PLN <span>(Early Bird)</span></div>
+                <p>Regularna cena: 690 PLN</p>
+                <ul class="pricing-features">
+                    <li>Pełen kurs wideo (5 modułów)</li>
+                    <li>Licencja na wtyczki PRO (do 10 stron)</li>
+                    <li>Szablony dokumentów B2B</li>
+                    <li>Imienny certyfikat</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%;">Dołącz do kursu</button>
+            </div>
+
+            <div class="pricing-card">
+                <h3>PRO / AGENCY</h3>
+                <div class="price">1490 PLN</div>
+                <p>Dla profesjonalistów i agencji</p>
+                <ul class="pricing-features">
+                    <li>Wszystko to co w pakiecie KURS</li>
+                    <li>Nielimitowana licencja na wtyczki</li>
+                    <li>Indywidualny audyt 1:1 Twojej strony</li>
+                    <li>Wsparcie na dedykowanym Discordzie</li>
+                </ul>
+                <button class="btn btn-outline" style="width: 100%;">Wybierz pakiet PRO</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 EcoWeb Pro. Wszelkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+
+    <!-- Lead Magnet Modal -->
+    <div class="modal-overlay" id="leadModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3 style="margin-bottom: 0.5rem; text-align: center;">Zero-Bloat WordPress Checklist + Light-Plugin</h3>
+            <p style="text-align: center; margin-bottom: 2rem;">Odbierz 12 kroków jak w 15 minut przyspieszyć Elementora o 60% bez znajomości kodu.</p>
+
+            <form onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="email">Adres E-mail</label>
+                    <input type="email" id="email" class="form-control" required placeholder="twoj@email.pl">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Odbierz Darmowy Pakiet</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Accordion functionality
+        document.querySelectorAll('.accordion-header').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+
+                // Close all other items
+                document.querySelectorAll('.accordion-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        // Modal functionality
+        const modal = document.getElementById('leadModal');
+
+        function openModal() {
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        // Close modal on outside click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Form submission
+        function submitForm(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            alert('Dziękujemy! Materiały zostały wysłane na adres: ' + email);
+            closeModal();
+        }
+
+        // Scroll Animation (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
