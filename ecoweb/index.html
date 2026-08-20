@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoWeb Pro - Platforma kursów i wtyczek zrównoważonego web designu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --secondary: #0f172a;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border-color: #e2e8f0;
+            --border-radius: 12px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 1.5rem; }
+        h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; }
+
+        .highlight { color: var(--primary); }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.39);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            text-align: center;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(16,185,129,0.05) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero p.subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Section styles */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Features / Lead Magnet */
+        .lead-magnet {
+            background-color: var(--bg-white);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .magnet-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .magnet-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            border-top-left-radius: var(--border-radius);
+            border-top-right-radius: var(--border-radius);
+        }
+
+        .check-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .check-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .check-list li svg {
+            color: var(--primary);
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Syllabus */
+        .syllabus {
+            background-color: var(--bg-light);
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .module-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .module-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: rgba(16, 185, 129, 0.1);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        /* Pricing */
+        .pricing {
+            background-color: var(--bg-white);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .price-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .price-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .price-card.popular {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin: 1rem 0;
+        }
+
+        .price-card .btn {
+            margin-top: auto;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-light);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(20px);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            .price-card.popular {
+                transform: scale(1);
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .hero { padding: 140px 0 60px; }
+            .nav-links { display: none; }
+            .hero-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 16V12" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 8H12.01" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M7 12H5" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M19 12H17" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                EcoWeb Pro
+            </a>
+            <nav class="nav-links">
+                <a href="#dlaczego-warto">Dlaczego Warto</a>
+                <a href="#moduly">Moduły Kursu</a>
+                <a href="#cennik">Cennik</a>
+            </nav>
+            <button class="btn btn-primary" onclick="openModal('Pobierz darmowy zestaw')">Odbierz Prezent</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="badge fade-in-up">Platforma kursów i wtyczek zrównoważonego web designu</div>
+            <h1 class="fade-in-up">Twórz Szybkie, Ekologiczne Strony i <span class="highlight">Podnieś Stawki o 50%</span></h1>
+            <p class="subtitle fade-in-up">Wyróżnij się z tłumu twórców stron na WordPressie i przestań walczyć ceną. Otrzymaj autorskie wtyczki i instrukcję, jak przyspieszyć Elementora o 70%.</p>
+            <div class="hero-buttons fade-in-up">
+                <button class="btn btn-primary" onclick="document.getElementById('cennik').scrollIntoView({behavior: 'smooth'})">Dołącz do Kursu</button>
+                <button class="btn btn-outline" onclick="openModal('Pobierz darmowy zestaw')">Pobierz Zero-Bloat Checklist</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="dlaczego-warto" class="lead-magnet">
+        <div class="container">
+            <div class="grid-2">
+                <div class="fade-in-up">
+                    <h2>Gotowy zestaw narzędzi na start</h2>
+                    <p>Zacznij od razu z naszym <strong>Zero-Bloat WordPress Checklist</strong> i darmową wtyczką <strong>Light-Plugin</strong>. Usuń śmieci z WordPressa, przyspiesz stronę bez znajomości kodu i zachwyć klientów szybkością ładowania.</p>
+                    <ul class="check-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span>Darmowa wtyczka wyłączająca zbędne skrypty WP</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span>12 kroków do odchudzenia Elementora o 60%</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span>Realne przykłady optymalizacji (Case Studies)</span>
+                        </li>
+                    </ul>
+                    <button class="btn btn-primary" style="margin-top: 1.5rem;" onclick="openModal('Pobierz darmowy zestaw')">Odbierz Darmowy Zestaw</button>
+                </div>
+                <div class="magnet-card fade-in-up">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'><rect width='400' height='250' fill='%23f1f5f9'/><text x='50%' y='50%' font-family='sans-serif' font-size='20' fill='%2364748b' text-anchor='middle'>Zero-Bloat Checklist Preview</text></svg>" alt="Checklist Preview" style="width: 100%; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <h3>Pobierz paczkę za darmo</h3>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">Podaj swój e-mail, aby otrzymać natychmiastowy dostęp do wtyczki Lite oraz poradnika PDF.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="moduly" class="syllabus">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2>Czego nauczysz się w Sustainable Web Masterclass?</h2>
+                <p>Nasz program jest nastawiony na konkret – odchudzenie każdego frameworka, Low-Carbon Design i gotowe argumenty handlowe.</p>
+            </div>
+
+            <div class="module-grid">
+                <div class="module-card fade-in-up">
+                    <div class="module-number">01</div>
+                    <h3>Strategia i ROI</h3>
+                    <p>Dowiedz się jak przestać konkurować ceną. Nauczysz się tłumaczyć ekologię decydentom i wyliczać ROI (szybsze ładowanie = wyższa konwersja).</p>
+                </div>
+                <div class="module-card fade-in-up">
+                    <div class="module-number">02</div>
+                    <h3>Low-Carbon Design</h3>
+                    <p>Minimalizm, Dithering obrazów, AVIF/WebP, mikro-animacje w czystym CSS oraz projektowanie dla Dark Mode bez kompromisów wizualnych.</p>
+                </div>
+                <div class="module-card fade-in-up">
+                    <div class="module-number">03</div>
+                    <h3>WP & Page-Builder Hygiene</h3>
+                    <p>Tuning frameworków. Wyłączanie zbędnych modułów w Elementorze, warunkowe ładowanie skryptów i higiena kodu (Conditional Asset Loading).</p>
+                </div>
+                <div class="module-card fade-in-up">
+                    <div class="module-number">04</div>
+                    <h3>Wdrożenie Wtyczek & Tooling</h3>
+                    <p>Automatyzacja pracy za pomocą naszych autorskich wtyczek (zero JS dependencies). Monitorowanie Carbon Budget i instalacja widgetu CO₂.</p>
+                </div>
+                <div class="module-card fade-in-up">
+                    <div class="module-number">05</div>
+                    <h3>Certyfikacja i Sales Kit</h3>
+                    <p>Skalowanie biznesu. Gotowe szablony ofert, umowy, wyceny oraz certyfikat "Sustainable Web Designer" otwierający drzwi do większych klientów.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cennik" class="pricing">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2>Wybierz pakiet dla siebie</h2>
+                <p>Otwarta platforma evergreen – zacznij naukę i optymalizację już dzisiaj. Inwestycja zwraca się przy pierwszym sprzedanym projekcie z metką "Eco-friendly".</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Wariant MINI -->
+                <div class="price-card fade-in-up">
+                    <div class="price-header">
+                        <h3>Wariant MINI</h3>
+                        <p>Dla początkujących freelancerów</p>
+                        <div class="price-amount">390 zł</div>
+                        <p style="font-size: 0.875rem; color: var(--text-light);">Jednorazowa opłata</p>
+                    </div>
+                    <ul class="check-list" style="margin-bottom: 2rem;">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Dostęp do kursu wideo (Self-study)</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>E-booki i checklisty</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Dostęp na 12 miesięcy</span></li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="openModal('Zakup: Wariant MINI')">Wybieram MINI</button>
+                </div>
+
+                <!-- Wariant STANDARD -->
+                <div class="price-card popular fade-in-up">
+                    <div class="popular-badge">Najpopularniejszy</div>
+                    <div class="price-header">
+                        <h3>Wariant STANDARD</h3>
+                        <p>Dla aktywnych Web Designerów</p>
+                        <div class="price-amount">690 zł</div>
+                        <p style="font-size: 0.875rem; color: var(--text-light);">Jednorazowa opłata</p>
+                    </div>
+                    <ul class="check-list" style="margin-bottom: 2rem;">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Wszystko z pakietu MINI</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span><strong>Licencja PRO na wtyczki (do 10 stron)</strong></span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Certyfikat Sustainable Web Designer</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Dożywotni dostęp</span></li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="openModal('Zakup: Wariant STANDARD')">Wybieram STANDARD</button>
+                </div>
+
+                <!-- Wariant MASTER -->
+                <div class="price-card fade-in-up">
+                    <div class="price-header">
+                        <h3>Wariant MASTER</h3>
+                        <p>Dla agencji i software house'ów</p>
+                        <div class="price-amount">1490 zł</div>
+                        <p style="font-size: 0.875rem; color: var(--text-light);">Jednorazowa opłata</p>
+                    </div>
+                    <ul class="check-list" style="margin-bottom: 2rem;">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Wszystko z pakietu STANDARD</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span><strong>Nielimitowana licencja B2B na wtyczki</strong></span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Pakiet sprzedażowy B2B (szablony ofert)</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>1 godzina konsultacji 1-on-1</span></li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="openModal('Zakup: Wariant MASTER')">Wybieram MASTER</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="color: white; font-size: 1.5rem; margin-bottom: 1rem;">EcoWeb Pro</h2>
+            <p>Zrównoważony web design dla nowoczesnych twórców. Bądź częścią zmiany, projektuj szybciej, lżej i zyskowniej.</p>
+            <p style="margin-top: 2rem; font-size: 0.875rem;">&copy; 2024 EcoWeb Pro. Wszelkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+
+    <!-- Lead Capture / Purchase Modal -->
+    <div class="modal-overlay" id="leadModal">
+        <div class="modal">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h3 id="modalTitle" style="margin-bottom: 1rem;">Odbierz Darmowy Zestaw</h3>
+            <p style="color: var(--text-light); margin-bottom: 2rem;" id="modalSubtitle">Zostaw swój e-mail, aby uzyskać natychmiastowy dostęp do platformy.</p>
+
+            <form onsubmit="event.preventDefault(); alert('Dziękujemy! Sprawdź swoją skrzynkę e-mail.'); closeModal();">
+                <div class="form-group">
+                    <label for="name">Imię</label>
+                    <input type="text" id="name" class="form-control" required placeholder="Twoje imię">
+                </div>
+                <div class="form-group">
+                    <label for="email">Adres e-mail</label>
+                    <input type="email" id="email" class="form-control" required placeholder="twój@email.com">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;" id="modalSubmitBtn">Zapisz mnie</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Modal logic
+        const modal = document.getElementById('leadModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalSubtitle = document.getElementById('modalSubtitle');
+        const modalSubmitBtn = document.getElementById('modalSubmitBtn');
+
+        function openModal(action) {
+            modal.classList.add('active');
+
+            if (action.includes('Zakup')) {
+                modalTitle.innerText = action;
+                modalSubtitle.innerText = 'Podaj dane, aby przejść do bezpiecznej płatności.';
+                modalSubmitBtn.innerText = 'Przejdź do kasy';
+            } else {
+                modalTitle.innerText = 'Odbierz Darmowy Zestaw';
+                modalSubtitle.innerText = 'Zostaw swój e-mail, aby uzyskać natychmiastowy dostęp do Zero-Bloat Checklist i wtyczki Lite.';
+                modalSubmitBtn.innerText = 'Pobierz teraz za darmo';
+            }
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        // Close on overlay click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Smooth reveal animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
