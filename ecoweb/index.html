@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoWeb Pro - Sustainable Web Design & Czysty Kod</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10B981; /* Emerald 500 */
+            --primary-dark: #059669; /* Emerald 600 */
+            --primary-light: #D1FAE5; /* Emerald 100 */
+            --text-dark: #0F172A; /* Slate 900 */
+            --text-gray: #475569; /* Slate 600 */
+            --text-light: #94A3B8; /* Slate 400 */
+            --bg-light: #F8FAFC; /* Slate 50 */
+            --bg-white: #FFFFFF;
+            --border-color: #E2E8F0; /* Slate 200 */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius-md: 0.5rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Utility */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .text-center { text-align: center; }
+        .text-primary { color: var(--primary); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-dark);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-dark);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+            font-weight: 400;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px 0;
+            background: linear-gradient(to bottom, #F8FAFC 0%, #FFFFFF 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        /* Problems Section */
+        .problems {
+            padding: 100px 0;
+            background-color: var(--bg-white);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 3rem;
+        }
+
+        .problem-card {
+            background: var(--bg-light);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .problem-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .problem-card h3 svg {
+            color: #EF4444; /* Red 500 */
+        }
+
+        .problem-card p {
+            color: var(--text-gray);
+        }
+
+        /* Solution / Benefits Section */
+        .solutions {
+            padding: 100px 0;
+            background-color: var(--text-dark);
+            color: var(--bg-white);
+        }
+
+        .solutions .section-title {
+            color: var(--bg-white);
+        }
+
+        .solutions .section-subtitle {
+            color: var(--text-light);
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .solution-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .solution-card .icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .solution-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--bg-white);
+        }
+
+        .solution-card p {
+            color: var(--text-light);
+        }
+
+        /* Syllabus Section */
+        .syllabus {
+            padding: 100px 0;
+            background-color: var(--bg-light);
+        }
+
+        .module-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .module-item {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px 32px;
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.3s;
+        }
+
+        .module-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .module-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            background-color: var(--primary);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .module-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .module-content p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 0;
+            background-color: var(--bg-white);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+            background-color: var(--bg-white);
+            box-shadow: var(--shadow-xl);
+            transform: scale(1.02);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .pricing-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            color: var(--text-gray);
+            font-weight: 500;
+            margin-left: 4px;
+        }
+
+        .price-early-bird {
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: var(--text-gray);
+        }
+
+        .pricing-features li svg {
+            color: var(--primary);
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        /* CTA Section / Lead Magnet */
+        .cta-section {
+            padding: 80px 0;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-section .btn {
+            background-color: white;
+            color: var(--primary-dark);
+        }
+
+        .cta-section .btn:hover {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            padding: 60px 0 24px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .footer-logo span { color: var(--primary); }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+            font-size: 0.875rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--radius-xl);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            transform: scale(0.95) translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+
+        .modal-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero-cta { flex-direction: column; }
+            .nav-links { display: none; } /* Simplified for mobile */
+            .pricing-card.popular { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo">EcoWeb <span>Pro</span></a>
+            <ul class="nav-links">
+                <li><a href="#problemy">Dlaczego warto?</a></li>
+                <li><a href="#rozwiazania">Korzyści</a></li>
+                <li><a href="#program">Program Kursu</a></li>
+                <li><a href="#cennik">Cennik</a></li>
+            </ul>
+            <button class="btn btn-primary" onclick="openModal()">Pobierz darmową wtyczkę</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in-up">
+                <span class="badge">Low-Carbon Web Design Platform</span>
+                <h1>Twórz Szybkie, Ekologiczne Strony i Podnieś Stawki o 50%</h1>
+                <p>Dowiesz się, jak odchudzić dowolny framework, opanujesz zasady Low-Carbon Design i otrzymasz autorskie wtyczki oraz gotowe argumenty handlowe.</p>
+                <div class="hero-cta">
+                    <a href="#cennik" class="btn btn-primary">Dołącz do kursu</a>
+                    <button class="btn btn-outline" onclick="openModal()">Pobierz Zero-Bloat Checklist</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section id="problemy" class="problems">
+        <div class="container">
+            <div class="text-center fade-in-up">
+                <h2 class="section-title">Masz dość walki ceną?</h2>
+                <p class="section-subtitle">Rynek prostych stron jest nasycony. Standardowe szablony i buildery generują problemy, przez które tracisz klientów premium.</p>
+            </div>
+
+            <div class="problem-grid fade-in-up">
+                <div class="problem-card">
+                    <h3>
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Wolne Strony (Bloat)
+                    </h3>
+                    <p>Gotowe szablony i Elementor "strasznie mulą" strony. Złe wyniki Core Web Vitals to niższe pozycje w Google i mniejsza konwersja.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path></svg>
+                        Presja cenowa
+                    </h3>
+                    <p>Klienci wybierają najtańszych twórców z OLX czy Facebooka, bo nie widzą różnicy. Brak Ci unikalnego wyróżnika, by uzasadnić wyższą cenę.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        Wymogi ESG (CSRD)
+                    </h3>
+                    <p>Coraz więcej firm potrzebuje raportować ślad węglowy. Zwykłe strony nie spełniają norm Low-Carbon Web Designu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions / Benefits -->
+    <section id="rozwiazania" class="solutions">
+        <div class="container">
+            <div class="text-center fade-in-up">
+                <h2 class="section-title">Wyróżnij się z tłumu i przestań walczyć ceną</h2>
+                <p class="section-subtitle">Dostarczaj najszybsze strony na rynku. Otrzymaj autorskie wtyczki i instrukcję, jak przyspieszyć Elementora o 70%.</p>
+            </div>
+
+            <div class="solution-grid fade-in-up">
+                <div class="solution-card">
+                    <div class="icon">
+                        <svg width="24" height="24" fill="none" stroke="white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3>Błyskawiczne ładowanie</h3>
+                    <p>Poznaj techniki Asset Light Design. Usuń zbędny JS/CSS z frameworków, bez konieczności kodowania wszystkiego od zera.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="icon">
+                        <svg width="24" height="24" fill="none" stroke="white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3>Gotowe Autorskie Wtyczki</h3>
+                    <p>W pakiecie dostajesz nasze wtyczki czyszczące "śmieciowy" kod WordPressa – install & forget. Zaoszczędzisz dziesiątki godzin.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="icon">
+                        <svg width="24" height="24" fill="none" stroke="white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3>Większe zarobki</h3>
+                    <p>Dajemy Ci gotowy arkusz ROI i audyt CO₂ dla Twojego klienta. Sprzedawaj unikalną cechę Low-Carbon i wyceniaj projekty o 1000-3000 zł drożej.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Syllabus -->
+    <section id="program" class="syllabus">
+        <div class="container">
+            <div class="text-center fade-in-up">
+                <h2 class="section-title">Co znajdziesz w środku? (Syllabus)</h2>
+                <p class="section-subtitle">Kompleksowy, w 100% praktyczny materiał przygotowany specjalnie dla freelancerów, Web Designerów i twórców WordPress.</p>
+            </div>
+
+            <div class="module-list fade-in-up">
+                <div class="module-item">
+                    <div class="module-number">1</div>
+                    <div class="module-content">
+                        <h3>Strategia i ROI (Jak sprzedawać Eko-Strony)</h3>
+                        <p>Dowiedz się, dlaczego ciężkie strony tracą klientów. Naucz się rozmawiać o ekologii bez greenwashingu i pokaż klientowi, że zielona strona to wyższy zwrot z inwestycji (ROI).</p>
+                    </div>
+                </div>
+                <div class="module-item">
+                    <div class="module-number">2</div>
+                    <div class="module-content">
+                        <h3>Low-Carbon Design (Minimalizm, Dithering, UI)</h3>
+                        <p>Projektowanie bez przeładowania mediami. Magia formatu AVIF, technika Ditheringu, typografia systemowa, Dark mode i mikro-animacje CSS zamiast ciężkich bibliotek JS.</p>
+                    </div>
+                </div>
+                <div class="module-item">
+                    <div class="module-number">3</div>
+                    <div class="module-content">
+                        <h3>WP & Page-Builder Hygiene (Tuning Frameworków)</h3>
+                        <p>Analiza kodu wygenerowanego przez Elementor/Divi. Wyłączanie zbędnych modułów, fontów i skryptów. Conditional Loading oraz optymalizacja serwerowa (Caching, CDN).</p>
+                    </div>
+                </div>
+                <div class="module-item">
+                    <div class="module-number">4</div>
+                    <div class="module-content">
+                        <h3>Wdrożenie Autorskich Wtyczek & Tooling</h3>
+                        <p>Instalacja wtyczek czyszczących bazę i nagłówki. Automatyzacja limitu węglowego (Carbon Budget) i wdrożenie interaktywnego badge'a CO₂ na stronie klienta.</p>
+                    </div>
+                </div>
+                <div class="module-item">
+                    <div class="module-number">5</div>
+                    <div class="module-content">
+                        <h3>Akredytacja i Skalowanie Biznesu Freelancera</h3>
+                        <p>Jak poprawnie wycenić projekt Eko-Premium. Otrzymasz gotowy pakiet handlowy (oferty, slajdy, umowy) oraz imienny Certyfikat Sustainable Web Designera po zdaniu testu.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="cennik" class="pricing">
+        <div class="container">
+            <div class="text-center fade-in-up">
+                <h2 class="section-title">Wybierz pakiet dla siebie</h2>
+                <p class="section-subtitle">Rozpocznij transformację swojego biznesu. Kupując kurs, otrzymujesz licencję na nasze płatne wtyczki.</p>
+            </div>
+
+            <div class="pricing-grid fade-in-up">
+                <!-- Free Plan -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="pricing-title">Wersja LITE</div>
+                        <div class="pricing-price">0 PLN</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Podstawowa wtyczka WP Cleaner (Lite)
+                        </li>
+                        <li>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Wyłączanie zbędnych skryptów
+                        </li>
+                        <li>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Checklista: 10 kroków do odchudzenia strony
+                        </li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="openModal()">Pobierz za darmo</button>
+                </div>
+
+                <!-- Core Plan (Popular) -->
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Najpopularniejszy</div>
+                    <div class="pricing-header">
+                        <div class="pricing-title">Pakiet CORE (Kurs + Wtyczki)</div>
+                        <div class="pricing-price">690 PLN <span>/ dożywotnio</span></div>
+                        <div class="price-early-bird">Early Bird: 490 PLN (Ograniczone!)</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Pełen dostęp do wideo Masterclass (5 modułów)
+                        </li>
+                        <li>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Licencja PRO na autorskie wtyczki (do 10 stron)
+                        </li>
+                        <li>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Szablony dokumentów B2B (Oferty, Umowy)
+                        </li>
+                        <li>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Imienny Certyfikat po zdaniu egzaminu
+                        </li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Kup Pakiet Core</a>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="pricing-title">Pakiet PRO / AGENCY LITE</div>
+                        <div class="pricing-price">1 490 PLN <span>/ dożywotnio</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Wszystko z Pakietu Core
+                        </li>
+                        <li>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Nielimitowana licencja na wtyczki (No Limits)
+                        </li>
+                        <li>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Indywidualny audyt 1 strony przez autora
+                        </li>
+                        <li>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Dostęp do zamkniętego wsparcia 1-on-1 (Discord)
+                        </li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Kup Pakiet Pro</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Magnet CTA -->
+    <section class="cta-section">
+        <div class="container fade-in-up">
+            <h2>Pobierz Zero-Bloat Checklist i Wtyczkę Lite</h2>
+            <p>Zapisz się do naszego newslettera edukacyjnego i odbierz darmowy zestaw, który pozwoli Ci przyspieszyć WordPressa o 60% w zaledwie 15 minut, bez kodowania.</p>
+            <button class="btn" onclick="openModal()">Chcę odebrać darmowy zestaw</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">EcoWeb <span>Pro</span></div>
+                <div class="footer-links">
+                    <!-- Links could go here -->
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2024 EcoWeb Pro. Wszelkie prawa zastrzeżone. Czysty, ekologiczny design.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lead Magnet Modal -->
+    <div id="leadModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3>Odbierz darmowe materiały</h3>
+            <p style="color: var(--text-gray); margin-bottom: 24px;">Zostaw swój email, a natychmiast wyślemy Ci wtyczkę Lite oraz Checklistę PDF.</p>
+            <form id="leadForm" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="name">Imię</label>
+                    <input type="text" id="name" required placeholder="Twoje imię">
+                </div>
+                <div class="form-group">
+                    <label for="email">Adres E-mail</label>
+                    <input type="email" id="email" required placeholder="twoj.adres@email.com">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Zapisz się i pobierz</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Modal functionality
+        const modal = document.getElementById('leadModal');
+
+        function openModal() {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // Close modal on clicking outside
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Form submission (mock)
+        function submitForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+            btn.innerText = 'Wysyłanie...';
+
+            setTimeout(() => {
+                alert('Dziękujemy! Sprawdź swoją skrzynkę mailową.');
+                btn.innerText = originalText;
+                closeModal();
+                e.target.reset();
+            }, 1000);
+        }
+
+        // Scroll Animations using Intersection Observer
+        // NOTE: For Playwright testing, if memory says "disable CSS animations", we handle it by defaulting to visible if disabled via tests,
+        // but here we just add the classes smoothly. The test script can inject a style tag to disable animations.
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Run once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
